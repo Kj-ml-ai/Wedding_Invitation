@@ -123,7 +123,7 @@ a{color:inherit}
 .fit{transform-origin:center center}
 
 /* page 2 invitation */
-.p-invite{background:var(--blush)}
+.p-invite{background:var(--blush);padding-bottom:112px}
 .bg-photo{position:absolute;inset:-20px;z-index:0;overflow:hidden}
 .bg-photo img{width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.9);animation:kenburns 26s ease-in-out infinite alternate;transform-origin:50% 40%}
 @keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.22) translate(-1.5%,-1%)}}
@@ -141,7 +141,7 @@ a{color:inherit}
 .amp{color:var(--gold-d);font-family:var(--serif);font-style:italic;font-size:clamp(34px,9vw,46px);line-height:1;margin:clamp(2px,1vh,8px) 0 -4px;opacity:0;transform:scale(.6);transition:1s cubic-bezier(.2,1.4,.4,1)}
 .msg{font-family:var(--serif);font-style:italic;font-size:clamp(13px,3.7vw,15.5px);line-height:1.55;color:var(--ink);opacity:0;transition:1s;margin-top:2px}
 .shown{opacity:1!important;transform:none!important}
-.scroll-hint{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:6;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.75}
+.scroll-hint{position:absolute;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px);left:50%;transform:translateX(-50%);z-index:6;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.75}
 .scroll-hint svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 
@@ -442,7 +442,7 @@ a{color:inherit}
       <div class="divider par" id="div1"></div>
       <p class="msg" id="imsg">request the honour of your presence at their Nikah, to bless the couple with your duas as they begin their beautiful journey together.</p>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="scroll-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
   <!-- PAGE 3 : SAVE THE DATE -->
