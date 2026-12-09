@@ -190,7 +190,8 @@ a{color:inherit}
 .finger{position:absolute;left:calc(50% + 26px);bottom:-6px;z-index:6;font-size:30px;pointer-events:none;animation:pull 1.9s ease-in-out infinite;transition:opacity .4s}
 @keyframes pull{0%{transform:translate(0,-34px);opacity:0}20%{opacity:1}70%{transform:translate(0,12px);opacity:1}100%{transform:translate(0,12px);opacity:0}}
 .pull-txt{margin-top:22px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--wine);transition:opacity .4s}
-.scroll.open ~ .pull-txt,.scroll.open .finger{opacity:0}
+.scroll.open ~ .pull-txt{opacity:0}
+.scroll.open .finger{display:none;animation:none}
 .scroll.open + .pull-txt{display:none}
 
 /* page 4 functions */
