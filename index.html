@@ -118,8 +118,9 @@ a{color:inherit}
 /* ---------- main pages ---------- */
 #pages{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden}
 #pages.show{visibility:visible}
-.page{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px;overflow:hidden;text-align:center}
-.inner{position:relative;z-index:5;width:100%;max-width:440px}
+.page{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px;overflow:hidden;text-align:center}
+.inner{position:relative;z-index:5;width:100%;max-width:440px;flex:none}
+.fit{transform-origin:center center}
 
 /* page 2 invitation */
 .p-invite{background:var(--blush)}
@@ -127,7 +128,7 @@ a{color:inherit}
 .bg-photo img{width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.9);animation:kenburns 26s ease-in-out infinite alternate;transform-origin:50% 40%}
 @keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.22) translate(-1.5%,-1%)}}
 .bg-veil{position:absolute;inset:0;z-index:1;background:radial-gradient(90% 70% at 50% 50%,rgba(255,248,244,.35),rgba(246,223,224,.6))}
-.invite-card{position:relative;z-index:5;width:100%;max-width:410px;padding:clamp(16px,3.2vh,30px) 22px clamp(16px,3vh,28px);
+.invite-card{position:relative;z-index:5;width:100%;max-width:410px;flex:none;padding:clamp(16px,3.2vh,30px) 22px clamp(16px,3vh,28px);
   background:rgba(255,250,240,.82);border:1.5px solid var(--gold);border-radius:150px 150px 14px 14px;
   box-shadow:0 20px 50px rgba(110,31,47,.18),inset 0 0 0 6px rgba(255,250,240,.6),inset 0 0 0 7px rgba(201,164,92,.7);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .invite-card .sym{width:clamp(70px,13vh,104px);margin:0 auto 2px}
@@ -835,7 +836,7 @@ a{color:inherit}
     cover.classList.add('opening'); book.classList.add('open');
     petalShower(reduceMotion ? 0 : 36);
     setTimeout(() => {
-      pages.classList.add('show'); pages.scrollTop = 0;
+      pages.classList.add('show'); pages.scrollTop = 0; refit();
       cover.classList.add('gone'); mBtn.classList.add('show'); $('#pdots').classList.add('show');
       ambient = !reduceMotion; runFx();
       startTyping();
@@ -959,6 +960,34 @@ a{color:inherit}
   $('#sheetClose').addEventListener('click', closeSheet);
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   $('#gcal').addEventListener('click', closeSheet);
+
+  /* ---------- fit every page to the screen ---------- */
+  // Each page is exactly one screen tall; if its content is taller
+  // (small or short phones), the content is scaled down to fit.
+  const paperIn = $('#scroll .paper-in'), paperC = $('#scroll .paper-c');
+  const fitTargets = sections.map(s => s.querySelector('.invite-card') || s.querySelector('.inner'));
+  function fitAll() {
+    sections.forEach((s, i) => {
+      const t = fitTargets[i]; if (!t) return;
+      t.classList.add('fit'); t.style.scale = '';
+      const cs = getComputedStyle(s);
+      const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      let need = t.offsetHeight;
+      // the scroll page is always sized as if fully unrolled, so it never jumps while opening
+      if (s.id === 'date') need += paperC.offsetHeight + 20 - paperIn.offsetHeight - $('.pull-txt').offsetHeight;
+      const k = Math.min(1, avail / need);
+      if (k < 1) t.style.scale = k.toFixed(3);
+    });
+  }
+  let fitRaf = 0;
+  const refit = () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitAll); };
+  fitAll();
+  addEventListener('resize', refit);
+  addEventListener('orientationchange', () => setTimeout(fitAll, 300));
+  if (window.visualViewport) visualViewport.addEventListener('resize', refit);
+  if ('ResizeObserver' in window) new ResizeObserver(refit).observe(pages);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  addEventListener('load', fitAll);
 
   /* ---------- PAGE 4: 3D function cards ---------- */
   const car = $('#carousel'), cards = $$('.fcard'), fDots = $('#fDots');
