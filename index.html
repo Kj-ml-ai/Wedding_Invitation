@@ -146,7 +146,9 @@ a{color:inherit}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* page 3 save the date */
-.p-date{background:radial-gradient(100% 60% at 50% 30%,#fff7f3,#f6dfe0 60%,#eecacd)}
+.date-hint{opacity:0!important;visibility:hidden;transition:opacity .8s ease 1.6s,visibility 0s linear 1.6s}
+.p-date.opened .date-hint{opacity:.75!important;visibility:visible}
+.p-date{padding-bottom:104px;background:radial-gradient(100% 60% at 50% 30%,#fff7f3,#f6dfe0 60%,#eecacd)}
 .p-date .lead{font-family:var(--serif);font-style:italic;color:var(--wine);font-size:17px;margin-bottom:14px;transition:opacity .5s}
 .scroll{position:relative;width:min(80vw,340px);margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .rod{position:relative;width:calc(100% + 26px);height:22px;border-radius:11px;z-index:3;
@@ -491,6 +493,7 @@ a{color:inherit}
       </div>
       <p class="pull-txt">Pull or tap the tassel</p>
     </div>
+    <div class="scroll-hint date-hint"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
   <!-- PAGE 4 : WEDDING FUNCTIONS -->
@@ -892,7 +895,7 @@ a{color:inherit}
   let ty0 = null, scrollOpen = false;
   function openScroll() {
     if (scrollOpen) return; scrollOpen = true;
-    scrollEl.classList.add('open'); $('#dateLead').style.opacity = 0;
+    scrollEl.classList.add('open'); $('#dateLead').style.opacity = 0; $('#date').classList.add('opened');
     if (navigator.vibrate) navigator.vibrate(30);
     setTimeout(() => {
       const r = scrollEl.getBoundingClientRect();
